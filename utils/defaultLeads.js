@@ -1,15 +1,8 @@
-export const DEMO_ACCOUNT_EMAILS =
-  process.env.NODE_ENV === 'production'
-    ? {
-        brokerageAdmin: 'brokerageadmin@gmail.com',
-        advisor: 'mortgageadvisor@gmail.com',
-        client: 'client@gmail.com',
-      }
-    : {
-        brokerageAdmin: 'brokerageadmin1@yopmail.com',
-        advisor: 'org1.advisor1@yopmail.com',
-        client: 'org1.client2@yopmail.com',
-      };
+export const DEMO_ACCOUNT_EMAILS = {
+  brokerageAdmin: 'brokerageadmin1@yopmail.com',
+  advisor: 'org1.advisor1@yopmail.com',
+  client: 'org1.client2@yopmail.com',
+};
 
 export const DEMO_LEADS_CONFIG = [
   {
