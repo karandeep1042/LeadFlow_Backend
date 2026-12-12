@@ -1,3 +1,16 @@
+export const DEMO_ACCOUNT_EMAILS =
+  process.env.NODE_ENV === 'production'
+    ? {
+        brokerageAdmin: 'brokerageadmin@gmail.com',
+        advisor: 'mortgageadvisor@gmail.com',
+        client: 'client@gmail.com',
+      }
+    : {
+        brokerageAdmin: 'brokerageadmin1@yopmail.com',
+        advisor: 'org1.advisor1@yopmail.com',
+        client: 'org1.client2@yopmail.com',
+      };
+
 export const DEMO_LEADS_CONFIG = [
   {
     firstName: 'Rahul',
@@ -11,7 +24,7 @@ export const DEMO_LEADS_CONFIG = [
     employmentType: 'Employed (Permanent)',
     monthlyNetIncome: 5600,
     stage: 'New',
-    advisorEmail: 'mortgageadvisor@gmail.com',
+    advisorEmail: DEMO_ACCOUNT_EMAILS.advisor,
     sourceName: 'Immobilienscout24 Expat Leads',
     notes: 'Senior Software Architect in Kreuzberg. Looking for 80% LTV financing with 10-year rate lock.',
   },
@@ -27,7 +40,7 @@ export const DEMO_LEADS_CONFIG = [
     employmentType: 'Employed',
     monthlyNetIncome: 6800,
     stage: 'Contacted',
-    advisorEmail: 'brokerageadmin@gmail.com',
+    advisorEmail: DEMO_ACCOUNT_EMAILS.brokerageAdmin,
     sourceName: 'Typeform Expat Mortgage Funnel',
     notes: 'Clinical Trial Director in Schwabing. Has €170k Eigenkapital equity saved.',
   },
@@ -43,7 +56,7 @@ export const DEMO_LEADS_CONFIG = [
     employmentType: 'Employed',
     monthlyNetIncome: 4900,
     stage: 'Document Collection',
-    advisorEmail: 'mortgageadvisor@gmail.com',
+    advisorEmail: DEMO_ACCOUNT_EMAILS.advisor,
     sourceName: 'Typeform Expat Mortgage Funnel',
     notes: 'Uploaded 3 salary slips, SCHUFA report 98.7%, waiting on Grundbuch extract.',
   },
@@ -59,7 +72,7 @@ export const DEMO_LEADS_CONFIG = [
     employmentType: 'Employed',
     monthlyNetIncome: 5900,
     stage: 'Bank Submission',
-    advisorEmail: 'mortgageadvisor@gmail.com',
+    advisorEmail: DEMO_ACCOUNT_EMAILS.advisor,
     sourceName: 'Immobilienscout24 Expat Leads',
     notes: 'Application dispatched to ING-DiBa and Commerzbank with 3.45% indicative rate.',
   },
@@ -75,7 +88,7 @@ export const DEMO_LEADS_CONFIG = [
     employmentType: 'Employed',
     monthlyNetIncome: 5100,
     stage: 'Won',
-    advisorEmail: 'brokerageadmin@gmail.com',
+    advisorEmail: DEMO_ACCOUNT_EMAILS.brokerageAdmin,
     sourceName: 'Manual Entry',
     notes: 'Official Darlehenszusage issued by DSL Bank. Loan agreement signed.',
   },
@@ -91,7 +104,7 @@ export const DEMO_LEADS_CONFIG = [
     employmentType: 'Self-Employed',
     monthlyNetIncome: 4500,
     stage: 'Lost',
-    advisorEmail: 'mortgageadvisor@gmail.com',
+    advisorEmail: DEMO_ACCOUNT_EMAILS.advisor,
     sourceName: 'Immobilienscout24 Expat Leads',
     notes: 'Notary appointment scheduled at Notariat Alster for deed signing and Grundschuld filing.',
   },
