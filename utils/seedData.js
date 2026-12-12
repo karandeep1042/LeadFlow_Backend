@@ -10,7 +10,7 @@ import Task from '../models/Task.js';
 import Document from '../models/Document.js';
 import { DEFAULT_STAGE_CONFIGS, DEFAULT_ACCOUNT_TEMPLATES } from './defaultAutomations.js';
 import { DEFAULT_PLATFORM_TEMPLATES } from './defaultPlatformTemplates.js';
-import { DEMO_LEADS_CONFIG } from './defaultLeads.js';
+import { DEMO_ACCOUNT_EMAILS, DEMO_LEADS_CONFIG } from './defaultLeads.js';
 
 export const seedDefaultDemoAccounts = async () => {
 
@@ -45,14 +45,14 @@ export const seedDefaultDemoAccounts = async () => {
       },
       {
         name: 'Klaus Becker',
-        email: 'brokerageadmin@gmail.com',
+        email: DEMO_ACCOUNT_EMAILS.brokerageAdmin,
         password: 'Password@123',
         role: 'brokerage_admin',
         brokerageId: demoBrokerage._id,
       },
       {
         name: 'Sarah Jenkins',
-        email: 'mortgageadvisor@gmail.com',
+        email: DEMO_ACCOUNT_EMAILS.advisor,
         password: 'Password@123',
         role: 'advisor',
         brokerageId: demoBrokerage._id,
@@ -88,7 +88,7 @@ export const seedDefaultDemoAccounts = async () => {
       },
       {
         name: 'Alex Müller',
-        email: 'client@gmail.com',
+        email: DEMO_ACCOUNT_EMAILS.client,
         password: 'Password@123',
         role: 'client',
         brokerageId: demoBrokerage._id,
@@ -248,7 +248,7 @@ export const seedDefaultDemoAccounts = async () => {
     const existingTasksCount = await Task.countDocuments({ brokerageId: demoBrokerage._id });
     if (existingTasksCount === 0) {
       const demoLeads = await Lead.find({ brokerageId: demoBrokerage._id }).limit(5);
-      const demoAdvisor = await User.findOne({ email: 'advisor@gmail.com' });
+      const demoAdvisor = await User.findOne({ email: DEMO_ACCOUNT_EMAILS.advisor });
 
       const sampleTasks = [
         {
@@ -322,7 +322,7 @@ export const seedDefaultDemoAccounts = async () => {
     // 7. Seed Sample Documents for Document Verification & Compliance
     const existingDocsCount = await Document.countDocuments({ brokerageId: demoBrokerage._id });
     if (existingDocsCount === 0) {
-      const demoClient = await User.findOne({ email: 'client@gmail.com' });
+      const demoClient = await User.findOne({ email: DEMO_ACCOUNT_EMAILS.client });
       const demoLead = await Lead.findOne({ brokerageId: demoBrokerage._id, stage: 'Document Collection' });
       if (demoClient) {
         const sampleDocs = [
